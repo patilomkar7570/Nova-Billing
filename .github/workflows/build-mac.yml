@@ -1,0 +1,82 @@
+name: Build & Test macOS DMG
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: build-mac-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-macos:
+    runs-on: macos-15-intel
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies & run unit tests
+        run: |
+          npm install
+          npm test
+          python3 -m pip install --upgrade pip
+          python3 -m pip install pyinstaller pywebview cryptography pystray pillow
+          python3 -m unittest desktop/test_sync_server.py -v
+      - name: Build RealAssetBilling-Mac-Universal.dmg
+        run: bash desktop/build_mac.sh
+      - name: Smoke-test compiled macOS .app from DMG
+        run: |
+          MOUNT_DIR="/Volumes/RealAsset Billing"
+          hdiutil attach "release/RealAssetBilling-Mac-Universal.dmg" -nobrowse -readonly
+          APP_BIN="$MOUNT_DIR/RealAsset Billing.app/Contents/MacOS/RealAssetBilling"
+          TEST_DATA="/tmp/realasset_mac_smoke"
+          rm -rf "$TEST_DATA"
+          "$APP_BIN" --test-mode --headless --data-dir "$TEST_DATA" --http-port 49787 --https-port 49443 &
+          APP_PID=$!
+          trap 'kill $APP_PID 2>/dev/null || true; hdiutil detach "$MOUNT_DIR" -force 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -sf "http://127.0.0.1:49787/api/health" >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          curl -sf "http://127.0.0.1:49787/api/health" | grep -q '"ok": true'
+          curl -sf "http://127.0.0.1:49787/api/desktop/status" | grep -q '"testMode": true'
+          curl -sf "http://127.0.0.1:49787/ca.crt" | grep -q "BEGIN CERTIFICATE"
+          curl -sf "http://127.0.0.1:49787/onboard" | grep -q "Apex Realty"
+          curl -sf --cacert "$TEST_DATA/certs/ca.crt" "https://127.0.0.1:49443/api/health" | grep -q '"ok": true'
+          echo "macOS .app DMG smoke test PASSED"
+          kill $APP_PID 2>/dev/null || true
+          sleep 1
+          GUI_DATA="/tmp/realasset_mac_gui"
+          rm -rf "$GUI_DATA"
+          "$APP_BIN" --test-mode --data-dir "$GUI_DATA" --http-port 49788 --https-port 49444 &
+          GUI_PID=$!
+          trap 'kill $APP_PID $GUI_PID 2>/dev/null || true; hdiutil detach "$MOUNT_DIR" -force 2>/dev/null || true' EXIT
+          for i in $(seq 1 30); do
+            if curl -sf "http://127.0.0.1:49788/api/health" >/dev/null; then
+              break
+            fi
+            sleep 1
+          done
+          sleep 4
+          kill -0 $GUI_PID
+          screencapture -x /tmp/realasset-mac-gui.png || true
+          echo "macOS GUI launch test PASSED"
+      - name: Upload macOS GUI screenshot
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-gui-screenshot
+          path: /tmp/realasset-mac-gui.png
+          if-no-files-found: ignore
+      - name: Upload macOS DMG
+        uses: actions/upload-artifact@v4
+        with:
+          name: RealAssetBilling-Mac-Universal
+          path: release/RealAssetBilling-Mac-Universal.dmg

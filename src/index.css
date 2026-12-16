@@ -1,0 +1,189 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Custom Branded Scrollbar (Light & Dark) */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(13, 27, 61, 0.28) transparent;
+  }
+
+  .dark-scroll * {
+    scrollbar-color: rgba(212, 175, 90, 0.35) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: rgba(13, 27, 61, 0.24);
+    border-radius: 9999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+    transition: background-color 0.2s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(13, 27, 61, 0.48);
+  }
+
+  .dark-scroll ::-webkit-scrollbar-thumb {
+    background-color: rgba(148, 163, 184, 0.32);
+  }
+
+  .dark-scroll ::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(212, 175, 90, 0.6);
+  }
+
+  /* Hide browser spinbuttons inside invoice numeric fields for clean document styling */
+  .invoice-paper input[type='number']::-webkit-inner-spin-button,
+  .invoice-paper input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+
+  .invoice-paper input[type='number'] {
+    -moz-appearance: textfield;
+  }
+}
+
+/* A4 Document Paper Styling */
+.invoice-paper {
+  width: 210mm;
+  min-height: 297mm;
+  background-color: #ffffff;
+  color: #111827;
+  box-sizing: border-box;
+}
+
+@media screen and (max-width: 860px) {
+  .invoice-paper--screen {
+    width: 100%;
+    max-width: 210mm;
+    min-height: auto;
+    padding: 14px !important;
+  }
+
+  .invoice-grid-2col {
+    grid-template-columns: 1fr !important;
+  }
+
+  .invoice-table-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .invoice-table-scroll table {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media screen and (max-width: 640px) {
+  .invoice-table-scroll table {
+    font-size: 11px !important;
+  }
+
+  .invoice-table-scroll th,
+  .invoice-table-scroll td {
+    padding: 5px 4px !important;
+  }
+
+  .invoice-table-scroll th:first-child {
+    width: 28px !important;
+  }
+
+  .invoice-table-scroll th:nth-child(3) {
+    width: 86px !important;
+  }
+
+  .invoice-table-scroll th:last-child {
+    width: 86px !important;
+  }
+
+  .invoice-table-scroll input {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .invoice-paper--screen {
+    padding: 10px !important;
+  }
+
+  .invoice-field-row {
+    grid-template-columns: minmax(86px, 36%) 1fr !important;
+  }
+}
+
+/* Print Styles for Exact A4 Reproduction */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 210mm !important;
+    min-height: auto !important;
+    height: auto !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-container {
+    position: static !important;
+    left: auto !important;
+    top: auto !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    width: 210mm !important;
+    max-width: 210mm !important;
+  }
+
+  .invoice-paper {
+    width: 210mm !important;
+    min-height: auto !important;
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .invoice-section-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .invoice-line-row {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+release/
+.wrangler/
+desktop/dist_bin/
+desktop/build/
+desktop/build_mac/
+desktop/__pycache__/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+.DS_Store
