@@ -2,6 +2,12 @@
 
 **Nova-Billing** is an offline-first desktop and LAN mobile billing & invoice application built with React, TypeScript, Vite, and a local Python HTTPS/SQLite desktop server.
 
+## Download Installers
+
+Grab the latest pre-built installers from [**GitHub Releases**](https://github.com/patilomkar7570/Nova-Billing/releases/latest):
+- **macOS (Universal — Intel & Apple Silicon via Rosetta 2):** `NovaBilling-Mac-Universal.dmg`
+- **Windows (64-bit Installer):** `NovaBilling_Setup.exe`
+
 ---
 
 ## Key Features
