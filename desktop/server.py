@@ -754,7 +754,7 @@ class BillingHandler(http.server.BaseHTTPRequestHandler):
     def serve_static(self, req_path: str) -> None:
         clean = urllib.parse.unquote(req_path.split("?", 1)[0]).lstrip("/")
         target = (DIST_DIR / clean).resolve()
-        if not str(target).startswith(str(DIST_DIR.resolve())) or not target.is_file():
+        if not target.is_relative_to(DIST_DIR.resolve()) or not target.is_file():
             target = DIST_DIR / "index.html"
         if not target.is_file():
             self.send_json(404, {"error": "Frontend assets missing"})

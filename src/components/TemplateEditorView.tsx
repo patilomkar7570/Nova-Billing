@@ -222,16 +222,15 @@ export function TemplateEditorView({
     e.target.value = '';
     if (!file) return;
     try {
-      const buffer = await file.arrayBuffer();
-      const { template, matchedCount } = parseSpreadsheetToTemplate(buffer, draft);
+      const { template, matchedCount } = await parseSpreadsheetToTemplate(file, draft);
       if (matchedCount === 0) {
-        setMessage('No matching template fields found in that spreadsheet. Try exporting the sample Excel first.');
+        setMessage('No matching template fields found in that spreadsheet. Try exporting the Sample CSV/Excel first.');
         return;
       }
       setDraft(template);
       setMessage(`Imported ${matchedCount} fields from "${file.name}". Review the preview and click Save Changes.`);
     } catch {
-      setMessage('Could not read that spreadsheet. Please upload a valid .xlsx, .xls, or .csv file.');
+      setMessage('Could not read that spreadsheet. Please upload a valid .xlsx or .csv file.');
     }
   };
 
@@ -412,12 +411,12 @@ export function TemplateEditorView({
                 className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border text-xs font-medium cursor-pointer ${
                   darkMode ? 'border-slate-600 hover:bg-slate-800' : 'border-slate-300 hover:bg-slate-50'
                 }`}
-                title="Upload an .xlsx, .xls, or .csv file to populate the editable invoice template"
+                title="Upload an .xlsx or .csv file to populate the editable invoice template"
               >
                 <FileSpreadsheet className="w-3.5 h-3.5" /> Import Excel/CSV
                 <input
                   type="file"
-                  accept=".xlsx,.xls,.csv"
+                  accept=".xlsx,.csv"
                   className="hidden"
                   onChange={handleSpreadsheetUpload}
                 />
