@@ -78,7 +78,7 @@ async function blobToBase64(blob: Blob): Promise<string> {
 export async function downloadInvoicePdf(element: HTMLElement, invoiceNumber: string): Promise<void> {
   const blob = await buildInvoicePdfBlob(element);
   const safeName = invoiceNumber.replace(/[^a-zA-Z0-9_-]/g, '_');
-  const fileName = `RealAsset_RealAsset_${safeName}.pdf`;
+  const fileName = `NovaBilling_NovaBilling_${safeName}.pdf`;
 
   const pyApi = (window as unknown as { pywebview?: { api?: { save_pdf_file?: (name: string, b64: string) => Promise<boolean> } } }).pywebview?.api;
   if (pyApi?.save_pdf_file) {
@@ -119,7 +119,7 @@ export async function shareInvoicePdf(
 ): Promise<{ status: 'shared' | 'downloaded' | 'needs_tap'; file?: File }> {
   const blob = await buildInvoicePdfBlob(element);
   const safeName = invoiceNumber.replace(/[^a-zA-Z0-9_-]/g, '_');
-  const fileName = `RealAsset_RealAsset_${safeName}.pdf`;
+  const fileName = `NovaBilling_NovaBilling_${safeName}.pdf`;
   const file = new File([blob], fileName, { type: 'application/pdf' });
 
   if (typeof navigator !== 'undefined' && navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {

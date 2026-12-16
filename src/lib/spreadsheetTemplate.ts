@@ -345,7 +345,7 @@ export function exportTemplateToSpreadsheet(template: InvoiceTemplateConfig): vo
   const url = URL.createObjectURL(blob);
   const a = document.createElement('a');
   a.href = url;
-  a.download = 'RealAsset_Invoice_Template.csv';
+  a.download = 'NovaBilling_Invoice_Template.csv';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);

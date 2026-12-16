@@ -26,7 +26,7 @@ exe = EXE(
     a.scripts,
     [],
     exclude_binaries=True,
-    name='RealAssetBilling',
+    name='NovaBilling',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,
@@ -44,22 +44,22 @@ coll = COLLECT(
     a.datas,
     strip=False,
     upx=False,
-    name='RealAssetBilling',
+    name='NovaBilling',
 )
 
 app = BUNDLE(
     coll,
-    name='RealAsset Billing.app',
+    name='Nova-Billing.app',
     icon=mac_icon,
-    bundle_identifier='com.example.realassetbilling',
+    bundle_identifier='com.novabilling.app',
     info_plist={
-        'CFBundleName': 'RealAsset Billing',
-        'CFBundleDisplayName': 'RealAsset Billing',
+        'CFBundleName': 'Nova-Billing',
+        'CFBundleDisplayName': 'Nova-Billing',
         'CFBundleShortVersionString': '1.0.0',
         'CFBundleVersion': '1.0.0',
         'NSHighResolutionCapable': True,
         'LSUIElement': False,
-        'NSLocalNetworkUsageDescription': 'RealAsset Billing uses your local Wi-Fi network to host the billing PWA and sync invoices with your iPhone or iPad.',
+        'NSLocalNetworkUsageDescription': 'Nova-Billing uses your local Wi-Fi network to host the billing PWA and sync invoices with your iPhone or iPad.',
         'NSBonjourServices': ['_https._tcp', '_http._tcp'],
     },
 )

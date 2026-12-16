@@ -27,14 +27,14 @@ jobs:
           python3 -m pip install --upgrade pip
           python3 -m pip install pyinstaller pywebview cryptography pystray pillow
           python3 -m unittest desktop/test_sync_server.py -v
-      - name: Build RealAssetBilling-Mac-Universal.dmg
+      - name: Build NovaBilling-Mac-Universal.dmg
         run: bash desktop/build_mac.sh
       - name: Smoke-test compiled macOS .app from DMG
         run: |
-          MOUNT_DIR="/Volumes/RealAsset Billing"
-          hdiutil attach "release/RealAssetBilling-Mac-Universal.dmg" -nobrowse -readonly
-          APP_BIN="$MOUNT_DIR/RealAsset Billing.app/Contents/MacOS/RealAssetBilling"
-          TEST_DATA="/tmp/realasset_mac_smoke"
+          MOUNT_DIR="/Volumes/Nova-Billing"
+          hdiutil attach "release/NovaBilling-Mac-Universal.dmg" -nobrowse -readonly
+          APP_BIN="$MOUNT_DIR/Nova-Billing.app/Contents/MacOS/NovaBilling"
+          TEST_DATA="/tmp/novabilling_mac_smoke"
           rm -rf "$TEST_DATA"
           "$APP_BIN" --test-mode --headless --data-dir "$TEST_DATA" --http-port 49787 --https-port 49443 &
           APP_PID=$!
@@ -53,7 +53,7 @@ jobs:
           echo "macOS .app DMG smoke test PASSED"
           kill $APP_PID 2>/dev/null || true
           sleep 1
-          GUI_DATA="/tmp/realasset_mac_gui"
+          GUI_DATA="/tmp/novabilling_mac_gui"
           rm -rf "$GUI_DATA"
           "$APP_BIN" --test-mode --data-dir "$GUI_DATA" --http-port 49788 --https-port 49444 &
           GUI_PID=$!
@@ -78,5 +78,5 @@ jobs:
       - name: Upload macOS DMG
         uses: actions/upload-artifact@v4
         with:
-          name: RealAssetBilling-Mac-Universal
-          path: release/RealAssetBilling-Mac-Universal.dmg
+          name: NovaBilling-Mac-Universal
+          path: release/NovaBilling-Mac-Universal.dmg

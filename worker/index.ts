@@ -118,7 +118,7 @@ async function insertInvoiceRecord(db: D1Database, record: InvoiceRecord): Promi
 // Health & Auth Routes (Public)
 // ============================================================================
 
-app.get('/api/health', (c) => c.json({ ok: true, service: 'realasset-billing' }));
+app.get('/api/health', (c) => c.json({ ok: true, service: 'nova-billing' }));
 
 app.get('/api/network-info', (c) => {
   const u = new URL(c.req.url);

@@ -376,7 +376,7 @@ export function App() {
   if (loadingInitial) {
     return (
       <div className="min-h-screen bg-slate-100 flex items-center justify-center">
-        <div className="text-sm font-medium text-slate-600">Loading RealAsset Billing...</div>
+        <div className="text-sm font-medium text-slate-600">Loading Nova-Billing...</div>
       </div>
     );
   }

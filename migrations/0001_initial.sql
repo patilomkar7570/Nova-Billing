@@ -1,4 +1,4 @@
--- RealAsset Billing D1 Schema
+-- Nova-Billing D1 Schema
 
 CREATE TABLE IF NOT EXISTS users (
   id TEXT PRIMARY KEY,

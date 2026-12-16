@@ -1,4 +1,4 @@
-name = "realasset-billing"
+name = "nova-billing"
 main = "worker/index.ts"
 compatibility_date = "2025-05-01"
 compatibility_flags = ["nodejs_compat"]
@@ -10,6 +10,6 @@ not_found_handling = "single-page-application"
 
 [[d1_databases]]
 binding = "DB"
-database_name = "realasset_billing_db"
+database_name = "nova_billing_db"
 database_id = "00000000-0000-0000-0000-000000000000"
 migrations_dir = "migrations"

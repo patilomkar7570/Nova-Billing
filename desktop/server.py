@@ -232,9 +232,9 @@ def get_data_dir() -> Path:
     if DATA_DIR_OVERRIDE is not None:
         return DATA_DIR_OVERRIDE
     if sys.platform == "darwin":
-        return Path.home() / "Library" / "Application Support" / "RealAssetBilling"
+        return Path.home() / "Library" / "Application Support" / "NovaBilling"
     base = Path(os.environ.get("LOCALAPPDATA") or (Path.home() / ".local" / "share"))
-    return base / "RealAssetBilling"
+    return base / "NovaBilling"
 
 
 DATA_DIR_OVERRIDE: Path | None = None
@@ -325,7 +325,7 @@ def run_startup_integrity_and_backup(conn: sqlite3.Connection) -> None:
         pass
 
 
-_MAC_LAUNCHAGENT_LABEL = "com.example.realassetbilling"
+_MAC_LAUNCHAGENT_LABEL = "com.novabilling.app"
 
 
 def _mac_launchagent_path() -> Path:
@@ -339,7 +339,7 @@ def get_windows_autostart() -> bool:
         return False
     try:
         with winreg.OpenKey(winreg.HKEY_CURRENT_USER, r"Software\Microsoft\Windows\CurrentVersion\Run", 0, winreg.KEY_READ) as key:
-            val, _ = winreg.QueryValueEx(key, "RealAssetBilling")
+            val, _ = winreg.QueryValueEx(key, "NovaBilling")
             return bool(val)
     except OSError:
         return False
@@ -389,10 +389,10 @@ def set_windows_autostart(enabled: bool) -> bool:
                     if getattr(sys, "frozen", False)
                     else f'"{sys.executable}" "{Path(__file__).resolve()}" --background'
                 )
-                winreg.SetValueEx(key, "RealAssetBilling", 0, winreg.REG_SZ, target)
+                winreg.SetValueEx(key, "NovaBilling", 0, winreg.REG_SZ, target)
             else:
                 try:
-                    winreg.DeleteValue(key, "RealAssetBilling")
+                    winreg.DeleteValue(key, "NovaBilling")
                 except FileNotFoundError:
                     pass
         return True
@@ -868,7 +868,7 @@ class BillingHandler(http.server.BaseHTTPRequestHandler):
             data = ca_path.read_bytes()
             self.send_response(200)
             self.send_header("Content-Type", "application/x-x509-ca-cert")
-            self.send_header("Content-Disposition", 'attachment; filename="RealAssetBillingCA.crt"')
+            self.send_header("Content-Disposition", 'attachment; filename="NovaBillingCA.crt"')
             self.send_header("Content-Length", str(len(data)))
             self.end_headers()
             self.wfile.write(data)
@@ -2117,7 +2117,7 @@ def main() -> None:
     if args.test_mode or args.data_dir or args.http_port or args.https_port:
         dd = Path(args.data_dir) if args.data_dir else None
         if args.test_mode and dd is None:
-            dd = Path(os.environ.get("TEMP") or "/tmp") / "RealAssetBilling_TestEnvironment"
+            dd = Path(os.environ.get("TEMP") or "/tmp") / "NovaBilling_TestEnvironment"
         configure_runtime_paths(
             data_dir=dd,
             http_port=args.http_port or (49787 if args.test_mode else None),
@@ -2234,7 +2234,7 @@ def main() -> None:
                 pystray.Menu.SEPARATOR,
                 pystray.MenuItem("Quit Background Service", _tray_quit),
             )
-            tray_icon = pystray.Icon("RealAssetBilling", tray_img, "RealAsset Billing", tray_menu)
+            tray_icon = pystray.Icon("NovaBilling", tray_img, "Nova-Billing", tray_menu)
             threading.Thread(target=tray_icon.run, daemon=True).start()
         except Exception:
             tray_icon = None

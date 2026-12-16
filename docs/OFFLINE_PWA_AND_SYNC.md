@@ -2,12 +2,12 @@
 
 ## 1. Architecture Overview
 
-- **Primary PC (`RealAssetBilling_v5.exe`)**:
-  - Hosts the local SQLite database at `%LOCALAPPDATA%\RealAssetBilling\billing.db`.
-  - Runs local HTTP (`0.0.0.0:48787`) and local HTTPS (`0.0.0.0:48443`) using a locally generated Root CA (`%LOCALAPPDATA%\RealAssetBilling\certs\ca.crt`).
+- **Primary PC (`NovaBilling_v5.exe`)**:
+  - Hosts the local SQLite database at `%LOCALAPPDATA%\NovaBilling\billing.db`.
+  - Runs local HTTP (`0.0.0.0:48787`) and local HTTPS (`0.0.0.0:48443`) using a locally generated Root CA (`%LOCALAPPDATA%\NovaBilling\certs\ca.crt`).
   - Acts as the central authority for device pairing, invoice number range reservations, two-way sync, conflict logging, and database backups.
 - **Mobile PWA (iOS & Android)**:
-  - Stores all business records locally in **IndexedDB** (`RealAssetBillingOfflineDB` via Dexie.js): invoices, customers, payments, templates, conflicts, and a persistent sync queue.
+  - Stores all business records locally in **IndexedDB** (`NovaBillingOfflineDB` via Dexie.js): invoices, customers, payments, templates, conflicts, and a persistent sync queue.
   - Works **100% offline** (Airplane Mode, PC powered off, no Wi-Fi/mobile data) including invoice creation, customer registration, payment recording, and A4 PDF generation/sharing.
 
 ---
@@ -16,11 +16,11 @@
 
 Service Workers and persistent IndexedDB require a trusted HTTPS context:
 
-1. Start `RealAssetBilling_v5.exe` on your PC.
+1. Start `NovaBilling_v5.exe` on your PC.
 2. Open **Template & Settings → Devices & Sync** on the PC and click **Add Device (QR Code)**.
 3. On your phone (connected to the same Wi-Fi), download the Root CA certificate from the shown `http://<PC-IP>:48787/ca.crt` link:
    - **iPhone / iPad**: Tap Allow → open **Settings → Profile Downloaded → Install** → then **Settings → General → About → Certificate Trust Settings** and enable full trust for *Apex Realty Local Root CA*.
-   - **Android**: Download `RealAssetBillingCA.crt` → **Settings → Security → Encryption & credentials → Install a certificate → CA certificate**.
+   - **Android**: Download `NovaBillingCA.crt` → **Settings → Security → Encryption & credentials → Install a certificate → CA certificate**.
 4. Open the PC's `https://<PC-IP>:48443/` URL on your phone:
    - **iOS Safari**: Tap **Share → Add to Home Screen**.
    - **Android Chrome**: Tap **Menu (⋮) → Install app / Add to Home screen**.
@@ -43,5 +43,5 @@ Service Workers and persistent IndexedDB require a trusted HTTPS context:
 
 ## 4. Backup & Recovery
 
-- **PC Database Backup**: In **Template & Settings → Devices & Sync**, click **Create DB Backup** to save a timestamped SQLite snapshot in `%LOCALAPPDATA%\RealAssetBilling\backups\billing_YYYYMMDD_HHMMSS.db`, or use **Export JSON Backup** / **Restore JSON**.
+- **PC Database Backup**: In **Template & Settings → Devices & Sync**, click **Create DB Backup** to save a timestamped SQLite snapshot in `%LOCALAPPDATA%\NovaBilling\backups\billing_YYYYMMDD_HHMMSS.db`, or use **Export JSON Backup** / **Restore JSON**.
 - **Mobile Backup**: In **Settings → Devices & Sync**, use **Export Backup** to save all local IndexedDB records (including any unsynchronised pending records) as a JSON file.

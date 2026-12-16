@@ -3,9 +3,9 @@
 ## A. Test Environment
 
 - **Operating System**: Windows 11 (10.0.26200-SP0)
-- **Application Version**: 2.0.0 (`RealAssetBilling_v5.exe` / `RealAssetBilling_Setup.exe`)
+- **Application Version**: 2.0.0 (`NovaBilling_v5.exe` / `NovaBilling_Setup.exe`)
 - **Build Stack**: Vite 6.4.6 + TypeScript (`tsc -b`) + `vite-plugin-pwa` 1.3.0 (Workbox `generateSW`), Python 3.15.2 + PyInstaller 6.22.3, Inno Setup 6.7.3
-- **Isolated Sandbox Directory**: `%TEMP%\RealAssetBilling_TestEnvironment` (verified separate from `%LOCALAPPDATA%\RealAssetBilling`; production directory remained untouched and clean)
+- **Isolated Sandbox Directory**: `%TEMP%\NovaBilling_TestEnvironment` (verified separate from `%LOCALAPPDATA%\NovaBilling`; production directory remained untouched and clean)
 - **Sandbox Ports**: HTTP `49787`, HTTPS `49443`
 - **Testing Tools**: Vitest 3.2.7, Python `unittest`, `urllib`/`ssl`/`cryptography` integration harness, `webview_browser` mobile automation (`390x844`)
 
@@ -15,7 +15,7 @@
 
 | Test | Result | Evidence |
 |---|---|---|
-| Windows executable startup (`--test-mode`) | **PASS** | `RealAssetBilling_v5.exe` PID `23672` started cleanly in `%TEMP%\RealAssetBilling_TestEnvironment` (`testMode: true`) |
+| Windows executable startup (`--test-mode`) | **PASS** | `NovaBilling_v5.exe` PID `23672` started cleanly in `%TEMP%\NovaBilling_TestEnvironment` (`testMode: true`) |
 | SQLite initialization & integrity | **PASS** | `/api/desktop/status` returned `integrityStatus: "ok"`, `billing.db` (`102,400` bytes) created in sandbox |
 | HTTPS server & SANs | **PASS** | TLS handshake verified against sandbox `ca.crt`; SANs: `localhost`, `<PC-HOSTNAME>`, `<PC-HOSTNAME>.local`, `127.0.0.1`, `<PC-LAN-IP>` |
 | Certificate fingerprint | **PASS** | `ca.crt` SHA-256 fingerprint matched `/api/desktop/status` (`5B:28:A6:F5:...`) |
@@ -42,7 +42,7 @@
 1. **Missing `AuthorityKeyIdentifier` / `SubjectKeyIdentifier` on Local TLS Certificates**
    - **Root Cause**: OpenSSL 3.5+ / Python 3.15 and strict mobile TLS validators rejected `server.crt` with `Missing Authority Key Identifier`.
    - **Repair**: Updated `desktop/tls.py` to embed `SubjectKeyIdentifier`, `AuthorityKeyIdentifier`, and `KeyUsage` on `ca_cert` and `srv_cert`, plus `get_cert_sha256_fingerprint()`.
-   - **Post-Repair Test**: Full TLS handshake + SAN + fingerprint match passed against sandboxed `RealAssetBilling_v5.exe`.
+   - **Post-Repair Test**: Full TLS handshake + SAN + fingerprint match passed against sandboxed `NovaBilling_v5.exe`.
 
 2. **Misplaced `/api/desktop/status` Blocks & Unprotected Non-Loopback Admin Endpoints**
    - **Root Cause**: `desktop/server.py` had duplicated `/api/desktop/status` blocks inside `do_POST`/`do_PUT`/`do_DELETE` and did not restrict non-loopback LAN clients from hitting PC-only admin endpoints (`/api/backup/*`, `/api/desktop/*`, `/api/invoices`).
@@ -60,17 +60,17 @@
 
 - **Physical iPhone & Android Hardware**: Real iOS Safari profile installation, *Certificate Trust Settings* toggle, iOS Home Screen standalone launch, and Android Chrome PWA installation require physical devices on the same Wi-Fi network (`PENDING MANUAL VALIDATION`).
 - **Offline Browser Simulation**: The `webview_browser` automation harness does not expose `setOffline()` or `evaluate()`; Service Worker offline reload should be spot-checked on your iPhone/Android after Home Screen installation.
-- **Unsigned Executables**: `RealAssetBilling_Setup.exe` and `RealAssetBilling_v5.exe` are not Authenticode-signed; Windows SmartScreen may prompt *"Windows protected your PC"* — click **More info → Run anyway**.
+- **Unsigned Executables**: `NovaBilling_Setup.exe` and `NovaBilling_v5.exe` are not Authenticode-signed; Windows SmartScreen may prompt *"Windows protected your PC"* — click **More info → Run anyway**.
 
 ---
 
 ## E. Release Information (`release/`)
 
-- **Windows Installer**: `RealAssetBilling_Setup.exe`
+- **Windows Installer**: `NovaBilling_Setup.exe`
   - Size: `29,581,335` bytes
   - SHA-256: `3B7728DA06717AFDF3D5662E4378B68DAC23D20E177C8B69F5B4194607099E46`
   - Built: `2026-12-13 18:43:23`
-- **Portable Executable**: `RealAssetBilling_v5.exe`
+- **Portable Executable**: `NovaBilling_v5.exe`
   - Size: `27,622,488` bytes
   - SHA-256: `DC1212563693B29BEE995CDC70F177793771E5D0FC7478F496002D2A7A35013B`
   - Built: `2026-12-13 18:39:33`

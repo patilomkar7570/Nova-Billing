@@ -10,16 +10,16 @@ python3 -m pip install pyinstaller pywebview cryptography pystray pillow
 
 python3 -c "from PIL import Image; Image.open('desktop/app.ico').save('desktop/app.icns', format='ICNS')"
 
-pyinstaller --distpath release_mac --workpath desktop/build_mac --noconfirm desktop/RealAssetBilling_mac.spec
+pyinstaller --distpath release_mac --workpath desktop/build_mac --noconfirm desktop/NovaBilling_mac.spec
 
 mkdir -p release dmg_stage
 ls -la release_mac
 cp -R release_mac/*.app dmg_stage/
 ln -s /Applications dmg_stage/Applications
-hdiutil create -volname "RealAsset Billing" \
+hdiutil create -volname "Nova-Billing" \
   -srcfolder dmg_stage \
   -ov -format UDZO \
-  "release/RealAssetBilling-Mac-Universal.dmg"
+  "release/NovaBilling-Mac-Universal.dmg"
 
 rm -rf desktop/build_mac release_mac dmg_stage
-echo "Created release/RealAssetBilling-Mac-Universal.dmg"
+echo "Created release/NovaBilling-Mac-Universal.dmg"

@@ -20,7 +20,7 @@ export interface DeviceMetaEntry {
   value: unknown;
 }
 
-class RealAssetOfflineDatabase extends Dexie {
+class NovaBillingOfflineDatabase extends Dexie {
   invoices!: Table<InvoiceRecord, string>;
   customers!: Table<CustomerRecord, string>;
   payments!: Table<PaymentRecord, string>;
@@ -30,7 +30,7 @@ class RealAssetOfflineDatabase extends Dexie {
   deviceMeta!: Table<DeviceMetaEntry, string>;
 
   constructor() {
-    super('RealAssetBillingOfflineDB');
+    super('NovaBillingOfflineDB');
     this.version(1).stores({
       invoices: 'id, invoiceNumber, status, customerId, updatedAt, syncStatus',
       customers: 'id, name, phone, gstin, updatedAt, syncStatus',
@@ -43,7 +43,7 @@ class RealAssetOfflineDatabase extends Dexie {
   }
 }
 
-export const offlineDb = new RealAssetOfflineDatabase();
+export const offlineDb = new NovaBillingOfflineDatabase();
 
 /**
  * Requests persistent browser storage so OS does not evict IndexedDB under pressure.

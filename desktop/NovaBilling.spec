@@ -32,7 +32,7 @@ exe = EXE(
     a.binaries,
     a.datas,
     [],
-    name='RealAssetBilling',
+    name='NovaBilling',
     debug=False,
     bootloader_ignore_signals=False,
     strip=False,

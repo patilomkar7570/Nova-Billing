@@ -29,7 +29,7 @@ def _dpapi_protect(raw: bytes) -> bytes:
     out_blob = _DataBlob()
     ok = crypt32.CryptProtectData(
         ctypes.byref(in_blob),
-        'RealAssetBillingSecrets',
+        'NovaBillingSecrets',
         None,
         None,
         None,
